@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.expensemanager.controllers.IncomeExpenseController">
+    <left>
+        <fx:include source="sidebar.fxml" />
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #F8F9FD;">
+            <VBox spacing="25">
+                <padding><Insets bottom="30" left="40" right="40" top="30" /></padding>
+
+                <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Income/Expense" />
+
+                <HBox spacing="25">
+                    <VBox spacing="20" styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Add Income" />
+                        <VBox spacing="10">
+                            <Label style="-fx-font-weight: bold;" text="Source" />
+                            <TextField fx:id="incomeSourceField" styleClass="custom-text-field" promptText="e.g., Salary" />
+                        </VBox>
+                        <VBox spacing="10">
+                            <Label style="-fx-font-weight: bold;" text="Amount" />
+                            <TextField fx:id="incomeAmountField" styleClass="custom-text-field" promptText="e.g., 50000" />
+                        </VBox>
+                        <Button maxWidth="Infinity" onAction="#saveIncome" styleClass="action-button" text="Save Details" />
+                    </VBox>
+
+                    <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Income List" />
+                        <TableView fx:id="incomeTable" prefHeight="200" maxWidth="Infinity">
+                            <columns>
+                                <TableColumn fx:id="colIncomeSource" prefWidth="150" text="Source" />
+                                <TableColumn fx:id="colIncomeAmount" prefWidth="100" text="Amount" />
+                                <TableColumn fx:id="colIncomeActions" prefWidth="100" text="Actions" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="25">
+                    <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Add Expense" />
+                        <VBox spacing="10">
+                            <Label style="-fx-font-weight: bold;" text="Name" />
+                            <TextField fx:id="expenseNameField" styleClass="custom-text-field" promptText="e.g., Grocery Shopping" />
+                        </VBox>
+                        <VBox spacing="10">
+                            <Label style="-fx-font-weight: bold;" text="Amount" />
+                            <TextField fx:id="expenseAmountField" styleClass="custom-text-field" promptText="e.g., 1500" />
+                        </VBox>
+
+                        <!-- Date and Category placed side by side in an HBox -->
+                        <HBox spacing="10">
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label style="-fx-font-weight: bold;" text="Date" />
+                                <DatePicker fx:id="expenseDatePicker" maxWidth="Infinity" prefHeight="25.0" styleClass="custom-text-field" />
+                            </VBox>
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label style="-fx-font-weight: bold;" text="Category" />
+                                <ComboBox fx:id="categoryBox" maxWidth="Infinity" prefHeight="25.0" promptText="Category" styleClass="custom-text-field" />
+                            </VBox>
+                        </HBox>
+
+                        <Button maxWidth="Infinity" onAction="#saveExpense" styleClass="action-button" text="Save Details" />
+                    </VBox>
+
+                    <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Expense List" />
+                        <TableView fx:id="expenseTable" prefHeight="300" maxWidth="Infinity">
+                            <columns>
+                                <TableColumn fx:id="colExpName" prefWidth="120" text="Name" />
+                                <TableColumn fx:id="colExpAmount" prefWidth="80" text="Amount" />
+                                <TableColumn fx:id="colExpDate" prefWidth="100" text="Date" />
+                                <TableColumn fx:id="colExpCategory" prefWidth="100" text="Category" />
+                                <TableColumn fx:id="colExpActions" prefWidth="100" text="Actions" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

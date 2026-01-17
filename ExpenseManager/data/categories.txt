@@ -1,0 +1,11 @@
+Food
+Bills
+Education
+Transport
+Shopping
+Entertainment
+Healthcare
+Housing
+Insurance
+Others
+Travel

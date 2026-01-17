@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.expensemanager.controllers.PredictionController">
+    <left>
+        <fx:include source="sidebar.fxml" />
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 25;">
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Budget Predictions" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        <Label text="Intelligent insights based on your spending patterns" style="-fx-font-size: 14px; -fx-text-fill: #707E94;" />
+                    </VBox>
+                    <Button onAction="#refreshPredictions" styleClass="action-button" text="Refresh" />
+                </HBox>
+
+                <!-- Warning Banner -->
+                <VBox styleClass="prediction-card" spacing="12" style="-fx-background-color: #fff8e1; -fx-border-color: #ffb74d;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="⚠️" style="-fx-font-size: 24px;"/>
+                        <VBox spacing="3">
+                            <Label text="Prediction Alert" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e65100;" />
+                            <Label fx:id="predictionSummaryLabel" style="-fx-font-size: 14px; -fx-text-fill: #5d4037; -fx-wrap-text: true;"
+                                   text="Analysis based on last month's spending" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Quick Stats -->
+                <HBox spacing="15">
+                    <!-- Exceeded Budgets Card -->
+                    <VBox styleClass="prediction-card" spacing="8" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="🚨" style="-fx-font-size: 20px;"/>
+                            <Label text="Exceeded Budgets" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        </HBox>
+                        <Label fx:id="exceededCountLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e74c3c; -fx-alignment: CENTER;" />
+                        <Label text="Categories overspent last month" style="-fx-font-size: 12px; -fx-text-fill: #707E94; -fx-alignment: CENTER;" />
+                    </VBox>
+
+                    <!-- Total Overspent Card -->
+                    <VBox styleClass="prediction-card" spacing="8" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="💰" style="-fx-font-size: 20px;"/>
+                            <Label text="Total Overspent" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        </HBox>
+                        <Label fx:id="totalOverspentLabel" text="Rs 0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e74c3c; -fx-alignment: CENTER;" />
+                        <Label text="Amount over budget last month" style="-fx-font-size: 12px; -fx-text-fill: #707E94; -fx-alignment: CENTER;" />
+                    </VBox>
+
+                    <!-- Most Overspent Card -->
+                    <VBox styleClass="prediction-card" spacing="8" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="📈" style="-fx-font-size: 20px;"/>
+                            <Label text="Most Overspent" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        </HBox>
+                        <Label fx:id="mostOverspentLabel" text="None" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e74c3c; -fx-alignment: CENTER;" />
+                        <Label text="Category with highest overspending" style="-fx-font-size: 12px; -fx-text-fill: #707E94; -fx-alignment: CENTER;" />
+                    </VBox>
+                </HBox>
+
+                <!-- Main Content Grid -->
+                <GridPane hgap="20" vgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="400" />
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="400" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints vgrow="ALWAYS" prefHeight="300" />
+                        <RowConstraints vgrow="ALWAYS" prefHeight="350" />
+                    </rowConstraints>
+
+                    <!-- Last Month Analysis -->
+                    <VBox styleClass="prediction-card" spacing="12" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="📋" style="-fx-font-size: 18px;"/>
+                            <Label text="Last Month's Analysis" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        </HBox>
+
+                        <TableView fx:id="lastMonthTable" maxWidth="Infinity" prefHeight="240">
+                            <columns>
+                                <TableColumn fx:id="colCategory" prefWidth="120" text="Category" />
+                                <TableColumn fx:id="colBudget" prefWidth="90" text="Budget" />
+                                <TableColumn fx:id="colSpent" prefWidth="90" text="Spent" />
+                                <TableColumn fx:id="colOverspent" prefWidth="90" text="Overspent" />
+                                <TableColumn fx:id="colStatus" prefWidth="80" text="Status" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- This Month Prediction Chart -->
+                    <VBox styleClass="prediction-card" spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="🔮" style="-fx-font-size: 18px;"/>
+                            <Label text="This Month's Prediction" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        </HBox>
+
+                        <BarChart fx:id="predictionChart" maxWidth="Infinity" prefHeight="240" legendVisible="true">
+                            <xAxis>
+                                <CategoryAxis label="Categories" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Amount (Rs)" />
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <!-- Recommendations (Full width) -->
+                    <VBox styleClass="prediction-card" spacing="12" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="💡" style="-fx-font-size: 18px;"/>
+                            <Label text="Smart Recommendations" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        </HBox>
+
+                        <VBox fx:id="recommendationsContainer" spacing="10" maxWidth="Infinity">
+                            <!-- Recommendations will be added dynamically -->
+                        </VBox>
+                    </VBox>
+                </GridPane>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

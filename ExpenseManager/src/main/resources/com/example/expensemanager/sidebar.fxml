@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10" prefWidth="240" styleClass="sidebar"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.expensemanager.controllers.SidebarController">
+
+    <Label text="Expense Manager" styleClass="logo"/>
+
+    <Button text="Dashboard" onAction="#handleDashboard" styleClass="menu-btn"/>
+    <Button text="Income/Expense" onAction="#handleIncomeExpense" styleClass="menu-btn"/>
+    <Button text="Prediction" onAction="#handlePrediction" styleClass="menu-btn"/>
+    <Button text="Alerts" onAction="#handleAlerts" styleClass="menu-btn"/>
+</VBox>

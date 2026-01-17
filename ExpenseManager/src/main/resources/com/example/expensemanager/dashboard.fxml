@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.*?>
+        <?import javafx.scene.chart.*?>
+        <?import javafx.scene.control.*?>
+        <?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="800" prefWidth="1200" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.expensemanager.controllers.DashboardController">
+    <left>
+        <fx:include source="sidebar.fxml" />
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #F8F9FD;">
+            <VBox spacing="25">
+                <padding><Insets bottom="30" left="40" right="40" top="30" /></padding>
+
+                <HBox alignment="CENTER_LEFT">
+                    <VBox HBox.hgrow="ALWAYS">
+                        <Label fx:id="userNameLabel" style="-fx-font-size: 24; -fx-font-weight: bold;" text="Hi, Salman!" />
+                        <Label style="-fx-text-fill: #707E94; -fx-font-size: 14px;" text="Let's manage your monthly expenses" />
+                    </VBox>
+                    <HBox spacing="10">
+                        <Button onAction="#previousMonth" styleClass="action-button" text="← Previous" />
+                        <Label fx:id="selectedMonthLabel" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 5 15;" text="January 2026" />
+                        <Button onAction="#nextMonth" styleClass="action-button" text="Next →" />
+                        <Button onAction="#refreshDashboard" styleClass="action-button" text="Refresh" />
+                    </HBox>
+                </HBox>
+
+                <HBox spacing="20">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;" text="Total Income" />
+                        <Label fx:id="totalIncomeLabel" style="-fx-text-fill: #27AE60; -fx-font-size: 28px; -fx-font-weight: bold;" text="Rs 465,021" />
+                    </VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;" text="Total Expense" />
+                        <Label fx:id="totalExpenseLabel" style="-fx-text-fill: #E74C3C; -fx-font-size: 28px; -fx-font-weight: bold;" text="Rs 301,847" />
+                    </VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;" text="Remaining" />
+                        <Label fx:id="remainingBalanceLabel" style="-fx-text-fill: #F1C40F; -fx-font-size: 28px; -fx-font-weight: bold;" text="Rs 163,174" />
+                    </VBox>
+                </HBox>
+
+                <VBox prefHeight="250.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <!-- Header -->
+                    <HBox alignment="CENTER_LEFT">
+                        <Label style="-fx-font-size:16px; -fx-font-weight: bold;" text="Expenses" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="expenseCategoryBox" prefWidth="150" promptText="All Categories" styleClass="custom-text-field" />
+                    </HBox>
+
+                    <!-- Chart -->
+                    <BarChart fx:id="expenseChart" prefHeight="300">
+                        <xAxis>
+                            <CategoryAxis label="Day of Month" />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Amount (Rs)" />
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <HBox spacing="20">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label style="-fx-font-size:16px; -fx-font-weight: bold;" text="Pie Chart" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <ComboBox fx:id="pieChartCategoryBox" prefWidth="150" promptText="All Categories" styleClass="custom-text-field" />
+                        </HBox>
+                        <StackPane fx:id="pieStackPane">
+                            <PieChart fx:id="pieChart" labelsVisible="false" legendSide="BOTTOM" prefHeight="282.0" prefWidth="360.0" />
+                        </StackPane>
+                    </VBox>
+
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label style="-fx-font-size:16px; -fx-font-weight: bold;" text="Comparison" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <ComboBox fx:id="comparisonCategoryBox1" prefWidth="130" promptText="Category 1" styleClass="custom-text-field" />
+                            <ComboBox fx:id="comparisonCategoryBox2" prefWidth="130" promptText="Category 2" styleClass="custom-text-field" />
+                        </HBox>
+                        <BarChart fx:id="comparisonChart" prefHeight="274.0" prefWidth="497.0">
+                            <xAxis>
+                                <CategoryAxis label="Categories" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Amount (Rs)" />
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

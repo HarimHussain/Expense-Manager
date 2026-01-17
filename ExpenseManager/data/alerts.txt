@@ -1,0 +1,33 @@
+cdee6060-32d0-4b28-aa9c-51a2c99d5f2c|BUDGET_WARNING|Food|0.00|You've used 85% of your Food budget. Current spending: Rs 42,250.00|2026-01-17 06:03:15|false
+22ebb060-4983-42a3-86b6-fd6ad97ebf22|BUDGET_WARNING|Food|0.00|You've used 85% of your Food budget. Current spending: Rs 42,650.00|2026-01-17 06:03:15|false
+a3bc6cfb-2cbc-4f26-943b-7de1001ad124|BUDGET_WARNING|Food|0.00|You've used 86% of your Food budget. Current spending: Rs 42,900.00|2026-01-17 06:03:15|false
+70c09794-c3df-42e4-b30e-189595fdeed3|BUDGET_WARNING|Food|0.00|You've used 93% of your Food budget. Current spending: Rs 46,400.00|2026-01-17 06:03:15|false
+322faca6-fb4c-4ebb-b56a-f2298a6d8733|BUDGET_EXCEEDED|Food|4900.00|You exceeded your Food budget after adding 'Food Expense Day 26' (Rs 8,500.00)|2026-01-17 06:03:15|false
+08fdbd95-073e-4e39-93c0-e3a6f7c930ac|BUDGET_EXCEEDED|Food|5700.00|You exceeded your Food budget after adding 'Food Expense Day 27' (Rs 800.00)|2026-01-17 06:03:15|false
+7c697af1-886f-41b4-af13-3a3577e912bb|BUDGET_EXCEEDED|Food|6450.00|You exceeded your Food budget after adding 'Food Expense Day 28' (Rs 750.00)|2026-01-17 06:03:15|false
+c644dafe-012d-4b3d-a787-916c946b46a3|BUDGET_EXCEEDED|Food|8250.00|You exceeded your Food budget after adding 'Food Expense Day 29' (Rs 1,800.00)|2026-01-17 06:03:15|false
+ccd5975e-1b19-4ae8-96cf-1cb828d1a6c9|BUDGET_EXCEEDED|Food|20750.00|You exceeded your Food budget after adding 'Food Expense Day 30' (Rs 12,500.00)|2026-01-17 06:03:15|false
+a61fd491-4330-4b34-92ba-693cd0a98818|BUDGET_EXCEEDED|Food|30250.00|You exceeded your Food budget after adding 'Food Expense Day 31' (Rs 9,500.00)|2026-01-17 06:03:15|false
+8a371082-5e20-4483-8897-7fa4e30e3eea|BUDGET_WARNING|Travel|0.00|You've used 81% of your Travel budget. Current spending: Rs 24,250.00|2026-01-17 06:03:15|false
+335f97b3-cf86-4182-b5d8-cf713bc4770c|BUDGET_WARNING|Travel|0.00|You've used 96% of your Travel budget. Current spending: Rs 28,750.00|2026-01-17 06:03:15|false
+045559f8-8e31-4e56-9694-c03609317a00|BUDGET_EXCEEDED|Travel|3750.00|You exceeded your Travel budget after adding 'Travel Expense Day 7' (Rs 5,000.00)|2026-01-17 06:03:15|false
+21385abc-772a-4c3b-bda9-fa75826d6a0a|BUDGET_EXCEEDED|Travel|6750.00|You exceeded your Travel budget after adding 'Travel Expense Day 8' (Rs 3,000.00)|2026-01-17 06:03:15|false
+7c8ec48b-a23d-4cad-ae8a-244b76fee620|BUDGET_EXCEEDED|Travel|31750.00|You exceeded your Travel budget after adding 'Travel Expense Day 9' (Rs 25,000.00)|2026-01-17 06:03:15|false
+14254dad-b296-4aaf-9081-cbf570198a50|BUDGET_EXCEEDED|Travel|41250.00|You exceeded your Travel budget after adding 'Travel Expense Day 10' (Rs 9,500.00)|2026-01-17 06:03:15|false
+f8123795-5732-4bb2-a7ef-4682180efd47|BUDGET_EXCEEDED|Travel|43250.00|You exceeded your Travel budget after adding 'Travel Expense Day 11' (Rs 2,000.00)|2026-01-17 06:03:15|false
+741a91a2-15da-4d60-a4bd-713cb4933d39|BUDGET_EXCEEDED|Travel|47450.00|You exceeded your Travel budget after adding 'Travel Expense Day 12' (Rs 4,200.00)|2026-01-17 06:03:15|false
+7db78015-85e2-4390-92f7-f136ee2145f7|BUDGET_EXCEEDED|Travel|51250.00|You exceeded your Travel budget after adding 'Travel Expense Day 13' (Rs 3,800.00)|2026-01-17 06:03:15|false
+a4c5fbf5-f676-4260-b260-e0ef4a2b97cc|BUDGET_EXCEEDED|Bills|5100.00|You exceeded your Bills budget after adding 'Bills Expense Day 4' (Rs 12,500.00)|2026-01-17 06:03:15|false
+9fdabd1e-9f50-4b69-a60f-e65ba5d03e5e|BUDGET_EXCEEDED|Bills|10600.00|You exceeded your Bills budget after adding 'Bills Expense Day 5' (Rs 5,500.00)|2026-01-17 06:03:15|false
+e0ae4783-d577-4c17-bc30-3d56082a143f|BUDGET_EXCEEDED|Bills|15100.00|You exceeded your Bills budget after adding 'Bills Expense Day 6' (Rs 4,500.00)|2026-01-17 06:03:15|false
+ba4b5eaa-d5cb-4ee9-91b8-ab2740cae34e|BUDGET_EXCEEDED|Bills|23600.00|You exceeded your Bills budget after adding 'Bills Expense Day 7' (Rs 8,500.00)|2026-01-17 06:03:15|false
+85faa179-adbc-470c-b043-7884e3a5b3f2|BUDGET_WARNING|Education|0.00|You've used 100% of your Education budget. Current spending: Rs 100,000.00|2026-01-17 06:03:15|false
+6a47b5c3-7c4a-4631-8c16-90a15540ad5d|BUDGET_EXCEEDED|Education|15000.00|You exceeded your Education budget after adding 'Education Expense Day 3' (Rs 15,000.00)|2026-01-17 06:03:15|false
+8e8484bf-2fcf-4a11-855c-7029800eefab|BUDGET_EXCEEDED|Education|23500.00|You exceeded your Education budget after adding 'Education Expense Day 4' (Rs 8,500.00)|2026-01-17 06:03:15|false
+5a75efbe-0a9a-4064-af9a-3b1a205569ad|BUDGET_EXCEEDED|Education|58500.00|You exceeded your Education budget after adding 'Education Expense Day 5' (Rs 35,000.00)|2026-01-17 06:03:15|false
+fbc2f144-e2a3-4eb7-bacb-3d5df42df73b|BUDGET_EXCEEDED|Education|65000.00|You exceeded your Education budget after adding 'Education Expense Day 6' (Rs 6,500.00)|2026-01-17 06:03:15|false
+286186d1-997b-4978-be07-ea0438df36e1|BUDGET_EXCEEDED|Education|77000.00|You exceeded your Education budget after adding 'Education Expense Day 7' (Rs 12,000.00)|2026-01-17 06:03:15|false
+156f991a-dc0f-43d5-beee-d19834f15649|BUDGET_WARNING|Others|0.00|You've used 93% of your Others budget. Current spending: Rs 18,500.00|2026-01-17 06:03:15|false
+f4918166-e736-4266-a1ba-cd59d5c4969c|BUDGET_EXCEEDED|Others|23500.00|You exceeded your Others budget after adding 'Others Expense Day 2' (Rs 25,000.00)|2026-01-17 06:03:15|false
+879c5906-86f7-4017-9514-b35985f9a2cd|BUDGET_EXCEEDED|Others|38500.00|You exceeded your Others budget after adding 'Others Expense Day 3' (Rs 15,000.00)|2026-01-17 06:03:15|false
+9e215966-3780-42e9-954d-88993353b149|BUDGET_EXCEEDED|Others|43000.00|You exceeded your Others budget after adding 'Others Expense Day 4' (Rs 4,500.00)|2026-01-17 06:03:15|false

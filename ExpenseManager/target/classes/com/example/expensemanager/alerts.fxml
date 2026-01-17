@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.expensemanager.controllers.AlertsController">
+    <left>
+        <fx:include source="sidebar.fxml" />
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #F8F9FD;">
+            <VBox spacing="25">
+                <padding><Insets bottom="30" left="40" right="40" top="30" /></padding>
+
+                <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Alerts &amp; Budgets" />
+
+                <!-- UPPER ROW: Budget Management -->
+                <HBox spacing="25">
+                    <!-- Set Budget Form -->
+                    <VBox maxWidth="Infinity" spacing="20" styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Set Budget" />
+                        <VBox spacing="10">
+                            <Label style="-fx-font-weight: bold;" text="Name" />
+                            <TextField fx:id="budgetNameField" styleClass="custom-text-field" promptText="e.g., Grocery" />
+                        </VBox>
+                        <VBox spacing="10">
+                            <Label style="-fx-font-weight: bold;" text="Amount (Rs)" />
+                            <TextField fx:id="budgetAmountField" styleClass="custom-text-field" promptText="e.g., 30000" />
+                        </VBox>
+                        <VBox spacing="10">
+                            <Label style="-fx-font-weight: bold;" text="Category" />
+                            <ComboBox fx:id="budgetCategoryBox" styleClass="custom-text-field" promptText="Select category" />
+                        </VBox>
+                        <Button maxWidth="Infinity" onAction="#saveBudget" styleClass="action-button" text="Save Budget" />
+                    </VBox>
+
+                    <!-- Budget List -->
+                    <VBox maxWidth="Infinity" spacing="15" styleClass="card" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Budget List" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="totalBudgetsLabel" style="-fx-font-size: 14px; -fx-text-fill: #4A77E5;" />
+                        </HBox>
+                        <TableView fx:id="budgetTable" maxWidth="Infinity" prefHeight="200">
+                            <columns>
+                                <TableColumn fx:id="colBudgetName" prefWidth="150" text="Name" />
+                                <TableColumn fx:id="colBudgetAmount" prefWidth="100" text="Amount" />
+                                <TableColumn fx:id="colBudgetCategory" prefWidth="100" text="Category" />
+                                <TableColumn fx:id="colBudgetDelete" prefWidth="75.0" text="Action" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+
+                <!-- MIDDLE: Add Expense that triggers alerts -->
+                <VBox maxWidth="Infinity" spacing="15" styleClass="card">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Add Expense (To Test Alerts)" />
+                    <HBox spacing="20">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label style="-fx-font-weight: bold;" text="Expense Name" />
+                            <TextField fx:id="expenseNameField" styleClass="custom-text-field" promptText="e.g., Dinner with family" />
+                        </VBox>
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label style="-fx-font-weight: bold;" text="Amount (Rs)" />
+                            <TextField fx:id="expenseAmountField" styleClass="custom-text-field" promptText="e.g., 12000" />
+                        </VBox>
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label style="-fx-font-weight: bold;" text="Category" />
+                            <ComboBox fx:id="expenseCategoryBox" styleClass="custom-text-field" promptText="Select category" />
+                        </VBox>
+                    </HBox>
+                    <Button maxWidth="Infinity" onAction="#addExpense" styleClass="action-button" text="Add Expense &amp; Check Budget" />
+                </VBox>
+
+                <!-- LOWER ROW: Alerts Display -->
+                <HBox spacing="25">
+                    <!-- Active Alerts -->
+                    <VBox maxWidth="Infinity" spacing="15" styleClass="card" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Active Alerts" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="activeAlertsLabel" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 3 8; -fx-background-radius: 10; -fx-font-weight: bold;" />
+                        </HBox>
+                        <TableView fx:id="alertsTable" maxWidth="Infinity" prefHeight="250">
+                            <columns>
+                                <TableColumn fx:id="colAlertType" prefWidth="120" text="Alert Type" />
+                                <TableColumn fx:id="colAlertCategory" prefWidth="100" text="Category" />
+                                <TableColumn fx:id="colAlertAmount" prefWidth="100" text="Exceeded By" />
+                                <TableColumn fx:id="colAlertTime" prefWidth="100" text="Time" />
+                                <TableColumn fx:id="colAlertClear" prefWidth="75.0" text="Clear" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Recent Budget Exceedances -->
+                    <VBox maxWidth="Infinity" spacing="15" styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Recent Budget Exceedances" />
+                        <VBox fx:id="recentAlertsContainer" spacing="10" maxWidth="Infinity">
+                            <!-- Alert cards will be dynamically added here -->
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
